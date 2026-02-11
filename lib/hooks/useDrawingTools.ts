@@ -137,7 +137,8 @@ export const useDrawingTools = ({ canvas }: UseDrawingToolsOptions) => {
         // Mouse up - finish drawing
         const handleMouseUp = () => {
             if (isDrawingRef.current && drawingObjectRef.current) {
-                drawingObjectRef.current.set({ selectable: true });
+                // drawingObjectRef.current.set({ selectable: true });
+                (drawingObjectRef.current as fabric.Object).set({ selectable: true });
                 setIsDrawing(false);
                 drawingObjectRef.current = null;
                 startPointRef.current = null;
